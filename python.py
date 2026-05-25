@@ -24,13 +24,13 @@ def sozdat_testovie_kartinki():
     print("Создание тестовых картинок...")
     if not os.path.exists('images'):
         os.mkdir('images')
-    for nomer in range(5):
-        krasniy = nomer * 50
-        zeleniy = 100
-        siniy = 150
-        kartinka = Image.new('RGB', (1920, 1080), color=(krasniy, zeleniy, siniy))
+    for nomer in range(50):
+        red = nomer * 5
+        green = 100
+        blue = 150
+        kartinka = Image.new('RGB', (1920, 1080), color=(red, green, blue))
         kartinka.save(f'images/kartinka_{nomer}.jpg', 'JPEG')
-    print("Создано 5 тестовых картинок в папке 'images'")
+    print("Созданы тестовые картинки в папке 'images'")
 
 def obrabotat_posledovatelno():
     print("\nпоследовательная обработка")
@@ -45,13 +45,13 @@ def obrabotat_posledovatelno():
         vhod = os.path.join('images', kartinka)
         vihod = os.path.join('processed', 'out_' + kartinka)
         spisok_zadach.append((vhod, vihod))
-    vremya_nachala = time.time()
+    start_time = time.time()
     for vhod, vihod in spisok_zadach:
         obrabotat_kartinku(vhod, vihod)
-    vremya_konca = time.time()
-    vsego_vremeni = vremya_konca - vremya_nachala
-    print(f"Время выполнения: {vsego_vremeni:.2f} секунд")
-    return vsego_vremeni
+    end_time = time.time()
+    total_time = end_time - start_time
+    print(f"Время выполнения: {total_time:.2f} секунд")
+    return total_time
 
 def obrabotat_parallelno():
     print("\nпараллельная обработка")
@@ -66,13 +66,13 @@ def obrabotat_parallelno():
         vhod = os.path.join('images', kartinka)
         vihod = os.path.join('processed', 'out_' + kartinka)
         spisok_zadach.append((vhod, vihod))
-    vremya_nachala = time.time()
+    start_time = time.time()
     with Pool() as pool:
         rezultati = pool.map(obrabotat_odnu, spisok_zadach)
-    vremya_konca = time.time()
-    vsego_vremeni = vremya_konca - vremya_nachala
-    print(f"Время выполнения: {vsego_vremeni:.2f} секунд")
-    return vsego_vremeni
+    end_time = time.time()
+    total_time = end_time - start_time
+    print(f"Время выполнения: {total_time:.2f} секунд")
+    return total_time
 
 def main():
     print("программа обработки картинок")
